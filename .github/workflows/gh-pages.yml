@@ -7,6 +7,13 @@ on:
     branches:
       - main
 
+  # Rebuild after the birthday invitation's expiryDate, so the page goes offline (times in UTC).
+  # Three tries, because GitHub can delay or skip a scheduled run. Delete once the page is gone:
+  # cron has no year, so this would repeat every February.
+  schedule:
+    - cron: "17 11,15 13 2 *"
+    - cron: "17 5 14 2 *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
