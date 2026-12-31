@@ -53,6 +53,8 @@ const syncSound = () => {
 };
 const setSound = state => {
   on = state;
+  // iOS mutes Web Audio when the silent switch is on, unless the page declares itself as media playback.
+  if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto';
   soundBtn.setAttribute('aria-pressed', String(on));
   soundBtn.textContent = on ? 'Hang ki' : 'Hangot rá';
 };
